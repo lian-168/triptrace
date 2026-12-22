@@ -38,7 +38,7 @@ function pickSpot(photo,apply,initial=''){
   label.textContent=p.address
   note.textContent=(p.precision||'地名参考点')+' · 可拖动微调拍摄位置'
   if(p.review)search.value=selectedAddress(p)
-  if(localOnline||!p.local)view.online=true
+  if(localOnline)view.online=true
   Object.assign(view,{x:p.x,y:p.y,scale:view.online?levelScale(p.level):[0,440,1600,4800][p.level]})
   if(p.local&&(!search.value||p.address.includes(search.value)))search.value=selectedAddress(p)
   redraw()
@@ -67,6 +67,7 @@ function pickSpot(photo,apply,initial=''){
  async function lookup(){
   const q=search.value.trim()
   if(!q){search.focus();showResults([],'请输入完整地址或地标名称');return}
+  if(!localOnline&&!confirm('向 '+sourceHint+' 发送搜索词和参考城市中心以查询地址？照片不会发送。'))return
   cancelSearch()
   const ctrl=request=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000)
   const btn=$('lookup');btn.disabled=true;btn.textContent='搜索中…'

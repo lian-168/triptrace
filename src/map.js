@@ -480,7 +480,7 @@ function chooseRoad(){
    if(t!==state.trip)return
    const road={points:r.geometry.coordinates,distance:r.distance}
    t.road=road;flat.road=true
-   if(!t.volatile)try{await db('put',t)}catch{notice('公路结果仅本次可用')}
+   if(!t.volatile)try{const [saved]=await changeVault('save',[t]);Object.assign(t,saved)}catch{notice('路线已更改或存储不可用，公路结果未保存')}
   }catch{if(t===state.trip)notice('未能获取驾车路线，保留按时间连线')}
   finally{clearTimeout(timeout);roadBusy=false;updateInfo();markDirty()}
  }

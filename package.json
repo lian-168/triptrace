@@ -1,6 +1,6 @@
 {
   "name": "triptrace",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "TripTrace 旅迹 · 用旅行照片点亮 3D 地球，从世界足迹放大到街道，沿时间轴重温每一次出发。基于 WebGL 2 和 GLSL，照片在浏览器本地处理。",
   "keywords": ["webgl", "glsl", "interactive-globe", "travel-map", "photo-album", "indexeddb"],
   "private": true,
@@ -10,6 +10,6 @@
     "dev": "node dev.mjs",
     "start": "node dev.mjs",
     "build": "node build.mjs",
-    "test": "node build.mjs && node qa/geo.mjs && node qa/locations.mjs && node --test qa/live.test.mjs qa/albums.test.mjs"
+    "test": "node build.mjs && node qa/geo.mjs && node qa/locations.mjs && node --test qa/live.test.mjs qa/albums.test.mjs qa/vault.test.mjs"
   }
 }

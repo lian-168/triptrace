@@ -166,7 +166,7 @@ const test=async function(){
   draft.places.push({...draft.places[0],taken:'2025-01-01 10:00',y:24.78,x:110.49,name:'阳朔'})
   await $('make').onclick()
   assert(onGlobe()&&!state.trip&&draft.places[0].name==='阳朔'&&ordered(draft).length===2,'保存后按时排序并展示全部足迹')
-  const trips=await db('getAll')
+  const trips=await readVault()
   assert(trips.some(t=>t.id===draft.id&&abs(t.places[1].x-110.29)<.02),'本地读写')
   const first=draft;edit()
   draft.places.push({...first.places[1]});photoRows()
@@ -180,7 +180,7 @@ const test=async function(){
   assert($('routeList').children.length===2,'切换列表')
   $('routeList').lastChild.querySelector('button').click()
   assert(state.trip.title==='一路','切换结果')
-  for(const t of drafts.values())await db('delete',t.id)
+  await changeVault('clear',[...drafts.values()])
   drafts.clear()
   assert(canvas.getContext('webgl2').getError()===0,'GL无错')
   // Verify the default map with two overlapping routes, without writing user data.

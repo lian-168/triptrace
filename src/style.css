@@ -650,3 +650,37 @@ dialog:has(#large){width:min(800px,93vw)}
 /* Keep the meadow sunlit at the edges, with quiet shadows under the title. */
 body:not(.mapping):not(.night) #shade{background:radial-gradient(ellipse 36% 28% at 50% 86%,#052b48ae,#082e4352 55%,transparent 100%),linear-gradient(180deg,#0e447353,transparent 17%,transparent 68%,#062d3c38);box-shadow:inset 0 0 95px #102e4f21}
 @media(max-width:699px){body:not(.mapping):not(.night) #shade{background:linear-gradient(#06366272,transparent 17%,transparent 57%,#0b354ca1 83%,#09344770)}}
+
+/* The library stays out of the landscape until requested. */
+#dialog:has(#list){width:min(506px,94vw)}
+#dialog:has(#list) h2{margin-bottom:12px}
+.vaultHeading,.spaceLine,.backupTools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vaultHeading{font-size:15px}
+#privacyLink,#privacySettings{color:var(--gold);font-size:14px;min-height:36px}
+#privacySettings{margin-left:22px}
+.spaceLine{margin:4px 0 8px;flex-wrap:wrap;gap:5px}
+.spaceLine small,#vaultMessage{font-size:12px;letter-spacing:0;color:#c8e4f3;opacity:1}
+#spaceMeter{width:100%;height:5px;appearance:none;background:#ffffff20;border:none;border-radius:4px;overflow:hidden}
+#spaceMeter::-webkit-meter-bar{background:none;border:0}
+#spaceMeter::-webkit-meter-optimum-value{background:var(--gold)}
+#spaceMeter::-moz-meter-bar{background:var(--gold)}
+#vaultMessage.warning{color:var(--gold)}
+.backupTools{margin:19px 0 9px}
+.backupTools button{flex:1;border:1px solid #ceeaff4d;border-radius:13px;background:#deeff907;font-size:14px;height:44px}
+.backupTools svg,#list .row>button:not(.entry) svg{width:18px;height:18px}
+#list .row{gap:0}
+#list .row>button:not(.entry){width:40px;color:#d6edf9}
+#list .entry span{min-width:0}
+#list .entry img{flex:none}
+#clearLocal{display:block;color:#ffc7b8;margin:10px auto -8px;font-size:13px;min-height:40px}
+#privacyBody h3{font-size:15px;color:var(--gold);margin:15px 0 5px}
+#privacyBody p{font-size:14px;margin:0 0 12px}
+@media(max-width:480px){
+ #dialog:has(#list){padding:26px 16px}
+ #list .row>button:not(.entry){width:35px}
+ #list .entry{font-size:14px;gap:8px;height:73px}
+ #list .entry img{width:46px;height:46px}
+ #list .entry small{font-size:11px;letter-spacing:0}
+ .backupTools{gap:8px}
+}
+.amapCheck button{color:var(--gold);font-size:12px;min-height:36px}
