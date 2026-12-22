@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+qa/test.html
+preview.html
+dist/
+.openai/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+.vscode/
+.idea/

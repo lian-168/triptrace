@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#165b92"><title>TripTrace 旅迹 · 世界很大，记忆有光。</title>
+<style>/*STYLE*/</style></head>
+<body>
+<canvas id="world"></canvas><canvas id="lights"></canvas>
+<div id="mapUI" hidden>
+ <canvas id="mapBase"></canvas>
+ <div id="mapStatus" hidden role="status">正在载入街道地图…</div>
+ <svg id="mapRoute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+</div>
+<div id="shade"></div>
+<div id="pins"></div>
+<header><button id="brand" aria-label="回到首页"><svg viewBox="0 0 54 54"><circle cx="26" cy="27" r="17" stroke-width="1.7"/><path d="M10 26C-9 45 15 42 33 31Q57 16 48 14Q46 13 40 15M17 33L25 19L29 26L34 21L40 29" stroke-width="1.8"/><path d="M38 1Q38 10 46 10Q38 11 38 19Q37 11 29 10Q37 10 38 1" fill="currentColor"/></svg>TripTrace<span>旅迹</span></button>
+<div class="tools"><button id="mine" class="glass">我的旅行</button><button id="sound" class="glass"></button><button id="settings" class="glass" aria-label="世界设置"></button></div>
+</header>
+<div id="worldSummary" hidden></div>
+<button id="mapHint" class="glass" hidden></button>
+<div id="routeInfo" hidden><div><button id="routeMode"></button><button id="detailMap"></button></div><small id="routeNote"></small></div>
+<div id="zoomLevels" class="scales" aria-label="地图范围" hidden></div>
+<div id="geoMark"></div>
+<main id="home">
+<h1>世界很大，记忆有光。</h1>
+<p>将走过的每一段旅程，变成属于你的世界。</p>
+<button id="start" class="gold">记录我的旅程</button>
+<button id="explore">探索广州示例</button>
+</main>
+<section id="journey" hidden><div id="tripTitle"></div><div id="timeline"></div></section>
+<div id="left"><button id="theme" class="glass"></button></div>
+<div id="right"><button id="minus" class="glass" aria-label="缩小"></button><button id="plus" class="glass" aria-label="放大"></button><button id="reset" class="glass" aria-label="复位视角"></button></div>
+<div id="card" hidden></div>
+<div id="veil"></div><button id="skip" hidden class="glass">跳过</button>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>'use strict';
+/*SCRIPT*/
+</script></body></html>
